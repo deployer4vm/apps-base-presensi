@@ -62,6 +62,21 @@ Route::group($group,function(){
 });
 
 /**
+ * Versioned host-to-host API.
+ *
+ * Keep bot integrations on explicit routes so a system-user token does not
+ * accidentally depend on an endpoint intended only for interactive users.
+ */
+Route::middleware(['auth:api', 'auth.h2honly', 'throttle:60,1'])
+    ->prefix('integration/v1')
+    ->group(function () {
+        Route::get(
+            'applications/today',
+            '\\App\\MainApp\\Modules\\application\\Controllers\\ApplicationController@listApplicationToday'
+        )->name('integration.v1.applications.today');
+    });
+
+/**
  * languange
  * -------------------------------------------------
  */

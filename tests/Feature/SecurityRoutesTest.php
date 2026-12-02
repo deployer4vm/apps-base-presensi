@@ -456,4 +456,15 @@ class SecurityRoutesTest extends TestCase
         $this->getJson('/api/sys/config')->assertUnauthorized();
         $this->postJson('/api/sys/editor/upload')->assertUnauthorized();
     }
+
+    /** @test */
+    public function bot_integration_route_requires_an_h2h_token(): void
+    {
+        $route = app('router')->getRoutes()->getByName('integration.v1.applications.today');
+
+        $this->assertNotNull($route);
+        $this->assertContains('auth:api', $route->gatherMiddleware());
+        $this->assertContains('auth.h2honly', $route->gatherMiddleware());
+        $this->assertContains('throttle:60,1', $route->gatherMiddleware());
+    }
 }
