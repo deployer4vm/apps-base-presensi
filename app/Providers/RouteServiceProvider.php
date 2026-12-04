@@ -94,6 +94,16 @@ class RouteServiceProvider extends ServiceProvider
             ];
         });
 
+        RateLimiter::for('etask-sync', function (Request $request) {
+            $userId = optional($request->user())->getAuthIdentifier();
+            $accountKey = $userId !== null
+                ? 'user:' . $userId
+                : 'token:' . hash('sha256', (string) $request->bearerToken());
+
+            return Limit::perMinute(30)
+                ->by('etask-sync:' . config('tenant.id', 0) . ':' . $accountKey);
+        });
+
         RateLimiter::for('presence-write', function (Request $request) {
             $sessionId = optional($request->user())->getAuthIdentifier();
             $sessionKey = $sessionId

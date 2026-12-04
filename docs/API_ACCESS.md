@@ -1,5 +1,7 @@
 # Akses API Absensi
 
+Daftar endpoint tersedia di [API_ENDPOINTS.md](API_ENDPOINTS.md).
+
 API Absensi dapat diakses dari jaringan luar selama domain production menggunakan HTTPS dan route `/api` tidak diblokir firewall/WAF. CORS hanya berlaku untuk browser; bot atau backend tetap dapat mengakses API secara langsung.
 
 ## Header client wajib
